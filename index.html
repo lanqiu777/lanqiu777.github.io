@@ -23,7 +23,7 @@
     line-height: 1.55;
   }
   .page {
-    width: 210mm;
+    width: min(100% - 24px, 210mm);
     min-height: 297mm;
     margin: 20px auto;
     background: #fff;
@@ -71,7 +71,7 @@
     border-radius: 999px; padding: 3px 14px; white-space: nowrap;
   }
   .hashtags { margin-top: 5px; font-size: 12.5px; color: var(--accent-dark); font-weight: 600; letter-spacing: .5px; }
-  .summary { margin-top: 17px; font-size: 12px; color: var(--text); text-align: justify; }
+  .summary { margin-top: 17px; font-size: 12px; color: var(--text); text-wrap: pretty; }
   .summary b { color: var(--accent-dark); }
 
   /* ===== 双栏布局 ===== */
@@ -116,7 +116,7 @@
   .info-list .k {
     flex: 0 0 52px; color: var(--accent-dark); font-weight: 700;
   }
-  .info-list .v { flex: 1; color: var(--text); word-break: break-all; }
+  .info-list .v { flex: 1; min-width: 0; color: var(--text); overflow-wrap: anywhere; }
 
   /* 侧栏 - 学术成果与荣誉 */
   .honor-item { margin-bottom: 8px; }
@@ -141,21 +141,24 @@
 
   /* 主栏 - 项目经历子标题 */
   .sub-head {
-    display: flex; justify-content: space-between; align-items: baseline;
+    display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap;
+    gap: 2px 12px;
     font-size: 12.5px; font-weight: 800; color: #1c2b24;
-    margin: 11px 0 7px; padding-left: 9px;
-    border-left: 3px solid var(--accent);
+    margin: 7px 0 10px; padding: 5px 9px;
+    border-left: 3px solid var(--accent); border-radius: 0 4px 4px 0;
+    background: var(--accent-light);
   }
-  .sub-head .ctx { font-size: 10.5px; font-weight: 600; color: var(--text-light); }
+  .sub-head.campus { margin-top: 20px; }
+  .sub-head .ctx { font-size: 10.5px; font-weight: 600; color: var(--accent-dark); text-wrap: pretty; }
 
-  .exp { margin-bottom: 11px; }
-  .exp:last-child { margin-bottom: 0; }
+  .exp + .exp { margin-top: 9px; padding-top: 9px; border-top: 1px solid var(--border); }
   .exp-head {
     display: flex; justify-content: space-between; align-items: baseline;
-    gap: 10px; margin-bottom: 1px;
+    gap: 10px; margin-bottom: 4px;
   }
-  .exp-title { font-size: 13px; font-weight: 700; color: #1c2b24; }
+  .exp-title { min-width: 0; font-size: 13px; font-weight: 700; color: #1c2b24; text-wrap: balance; }
   .exp-title .tag {
+    display: inline-block;
     font-size: 10px; font-weight: 600; color: #fff;
     background: var(--accent);
     border-radius: 4px; padding: 1px 7px; margin-left: 7px;
@@ -166,23 +169,25 @@
     border: none;
   }
   .exp-date { font-size: 11px; color: var(--accent-dark); font-weight: 600; white-space: nowrap; }
-  .exp-sub { font-size: 11.5px; color: var(--text-light); margin-bottom: 3px; }
+  .exp-sub { font-size: 11.5px; color: var(--text-light); margin-bottom: 3px; text-wrap: pretty; }
   .desc-list { list-style: none; }
   .desc-list li {
     position: relative; padding-left: 13px; margin-top: 1.5px;
-    font-size: 11.8px; text-align: justify;
+    font-size: 11.8px; text-wrap: pretty;
   }
+  .main .desc-list li + li { margin-top: 3px; }
+  .wrap-together { white-space: nowrap; }
   .desc-list li::before {
     content: ""; position: absolute; left: 1px; top: 7px;
     width: 4.5px; height: 4.5px; border-radius: 50%;
     background: var(--accent-soft); border: 1px solid var(--accent);
   }
-  .desc-list li b { color: var(--text); font-weight: 600; }
+  .desc-list li b { color: var(--accent-dark); font-weight: 700; white-space: nowrap; }
 
   /* 数据条 */
   .metrics {
-    display: grid; grid-template-columns: repeat(4, 1fr);
-    gap: 4px; margin-top: 4px;
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(84px, 1fr));
+    gap: 4px; margin-top: 5px;
   }
   .metric {
     text-align: center;
@@ -195,7 +200,7 @@
     display: block; font-size: 11px; font-weight: 700;
     color: var(--accent-dark); line-height: 1.2;
   }
-  .metric span { font-size: 9.5px; color: var(--text-light); line-height: 1.2; }
+  .metric span { display: block; font-size: 9.5px; color: var(--text-light); line-height: 1.2; text-wrap: balance; }
 
   /* 页脚 */
   .footer {
@@ -204,9 +209,7 @@
     font-size: 10.5px; color: var(--text-light); letter-spacing: 2px;
   }
 
-  /* ===== 单页压缩：把内容收敛到 1 页 A4（210 × 297mm）=====
-     原版内容高约 325mm，需压缩约 28mm。以下仅收紧留白与行高，
-     不减内容、不缩字号，版面比例与原设计一致。 */
+  /* 基础间距 */
   body { line-height: 1.47; }
 
   .header { padding: 12px 24px 10px 16px; }
@@ -217,19 +220,40 @@
 
   .sec { margin-bottom: 10px; }
   .sec-title { margin-bottom: 6px; }
-  .sub-head { margin: 7px 0 5px; }
-  .exp { margin-bottom: 8px; }
   .desc-list li { margin-top: 1px; }
-  .metrics { margin-top: 3px; }
   .metric { padding: 1px 4px; }
   .footer { padding: 5px 0 6px; }
 
+  @media screen and (max-width: 700px) {
+    .page { min-height: 0; margin: 12px auto; }
+    .header { align-items: flex-start; gap: 14px; padding: 14px; }
+    .head-left { flex: 0 0 auto; padding: 0; }
+    .head-left .badges { display: none; }
+    .head-left .avatar { width: 62px; height: 80px; top: 0; }
+    .name-row { gap: 4px 10px; }
+    .intent { white-space: normal; }
+    .columns { display: block; }
+    .sidebar { border: 0; border-bottom: 1px solid var(--border); }
+    .sidebar .sec:nth-child(n) { margin: 0 0 12px; }
+    .sidebar .sec:last-child { margin-bottom: 0; }
+    .main { padding: 16px; }
+    .exp-head { display: block; }
+    .exp-date { margin-top: 2px; }
+  }
+
   @media print {
-    body { background: #fff; }
-    /* 纸张高 297mm：元素高度若正好等于 297mm，分页取整时易溢出成第二页。
-       这里留 2mm 余量，同时保留 min-height 让侧栏 margin-top:auto 继续生效，
-       页脚仍贴在一页 A4 底部。 */
-    .page { margin: 0; box-shadow: none; width: 100%; min-height: 295mm; }
+    body { background: #fff; line-height: 1.38; }
+    .page { margin: 0; box-shadow: none; width: 100%; min-height: 0; overflow: visible; zoom: .9; }
+    .header { padding-block: 8px; }
+    .avatar { height: 100px; }
+    .summary { margin-top: 8px; }
+    .main, .sidebar { padding-block: 10px; }
+    .sub-head { padding-block: 3px; margin-bottom: 7px; break-after: avoid; }
+    .sub-head.campus { margin-top: 13px; }
+    .exp { break-inside: avoid; }
+    .exp + .exp { margin-top: 4px; padding-top: 4px; }
+    .exp-head { margin-bottom: 2px; }
+    .main .desc-list li + li { margin-top: 1px; }
     @page { size: A4; margin: 0; }
   }
 </style>
@@ -353,10 +377,8 @@
             <div class="exp-title">某单位园区能源审计<span class="tag">项目成员</span></div>
           </div>
           <ul class="desc-list">
-            <li><b>现场踏勘：</b>参与园区 15 栋建筑的现场调研，逐项摸排空调系统、电梯及机房等重点用能设备和场所。</li>
-            <li><b>资料归集：</b>整理各楼栋用能资料与现场踏勘记录，梳理园区整体能源消耗和主要用能环节。</li>
-            <li><b>用能审计：</b>结合现场摸排结果和用能资料分析各系统的用能情况，识别节能机会。</li>
-            <li><b>节能建议：</b>围绕重点用能系统提出运行优化与节能管理建议，为后续改进提供依据。</li>
+            <li><b>用能诊断：</b>结合现场踏勘和用能资料，梳理园区 15 栋建筑的能耗，明确空调、电梯和机房等<span class="wrap-together">重点用能环节。</span></li>
+            <li><b>节能建议：</b>识别重点系统的节能机会，提出运行优化与节能管理建议，<span class="wrap-together">为园区后续改进提供依据。</span></li>
           </ul>
         </div>
 
@@ -366,10 +388,10 @@
             <div class="exp-date">2025.08 - 2026.03</div>
           </div>
           <ul class="desc-list">
-            <li><b>功能需求清单：</b>独立开展市场调研和客户需求对接，梳理机房能效监测、光伏运维场景，将需求拆解为监测、运维、告警、报表 4 类功能。</li>
-            <li><b>数据口径：</b>独立定义核心参数的数据来源、计算逻辑与数据库口径，为研发实现提供依据。</li>
-            <li><b>原型与上线：</b>设计 Axure 交互原型，明确操作流程，与研发对齐功能需求和数据口径，支撑 2 个子系统上线。</li>
-            <li><b>AI 缺陷识别：</b>基于 3,504 张光伏板图像训练 YOLO11 缺陷识别模型。</li>
+            <li><b>功能需求清单：</b>独立开展市场调研和客户需求对接，梳理机房能效监测、光伏运维场景，将需求拆解为监测、运维、告警、报表 <span class="wrap-together">4 类功能。</span></li>
+            <li><b>数据口径：</b>独立定义核心参数的数据来源、计算逻辑与数据库口径，<span class="wrap-together">为研发实现提供依据。</span></li>
+            <li><b>原型与上线：</b>设计 Axure 交互原型，明确操作流程，与研发对齐功能需求和数据口径，支撑 <span class="wrap-together">2 个子系统上线。</span></li>
+            <li><b>AI 缺陷识别：</b>基于 3,504 张光伏板图像训练 YOLO11 <span class="wrap-together">缺陷识别模型。</span></li>
           </ul>
           <div class="metrics">
             <div class="metric"><b>2个</b><span>子系统开发</span></div>
@@ -385,8 +407,8 @@
             <div class="exp-date">2025.07 - 2025.09</div>
           </div>
           <ul class="desc-list">
-            <li><b>排放数据审核：</b>审阅 5 家水泥厂和 3 家化工厂的碳排放计划及报告，核对监测数据、核算方法与报告口径。</li>
-            <li><b>核查交付：</b>独立撰写核查发现记录与初步核查结论，支撑 8 家企业核查项目 100% 按期交付。</li>
+            <li><b>排放数据审核：</b>审阅 5 家水泥厂和 3 家化工厂的碳排放计划及报告，核对监测数据、<span class="wrap-together">核算方法与报告口径。</span></li>
+            <li><b>核查交付：</b>独立撰写核查发现记录与初步核查结论，支撑 8 家企业核查项目 <span class="wrap-together">100% 按期交付。</span></li>
           </ul>
           <div class="metrics">
             <div class="metric"><b>8家</b><span>企业碳核查</span></div>
@@ -402,9 +424,9 @@
           </div>
           <div class="exp-sub">独立搭建新能源政策追踪与市场分析工具，在公司内部上线。</div>
           <ul class="desc-list">
-            <li><b>每日要闻追踪：</b>编写数据采集程序，每日自动追踪 30+ 政府及行业信源，分类归档政策与新闻并保留原文链接；用 AI 提取政策要点、生成风险提示。</li>
-            <li><b>全周期洞察看板：</b>搭建 7 个市场洞察专题，覆盖政策体系、屋顶资源、招标动态与竞争格局等，并对 2026–2030 年装机规模开展 3 种情景预测。</li>
-            <li><b>经营数据支撑：</b>整合 2022.01–2026.06 的公开招投标数据，自动生成公司中标概览与竞争排名，为市场研判提供数据依据。</li>
+            <li><b>每日要闻追踪：</b>编写数据采集程序，每日自动追踪 30+ 政府及行业信源，分类归档政策与新闻并保留原文链接；用 AI 提取政策要点、<span class="wrap-together">生成风险提示。</span></li>
+            <li><b>全周期洞察看板：</b>搭建 7 个市场洞察专题，覆盖政策体系、屋顶资源、招标动态与竞争格局等，并对 2026–2030 年装机规模<span class="wrap-together">开展 3 种情景预测。</span></li>
+            <li><b>经营数据支撑：</b>整合 2022.01–2026.06 的公开招投标数据，自动生成公司中标概览与竞争排名，<span class="wrap-together">为市场研判提供数据依据。</span></li>
           </ul>
           <div class="metrics">
             <div class="metric"><b>30+</b><span>信源自动追踪</span></div>
@@ -414,7 +436,7 @@
         </div>
 
         <!-- 校园项目 -->
-        <div class="sub-head">校园项目<span class="ctx">北京科技大学 硕士期间及本科实习</span></div>
+        <div class="sub-head campus">校园项目<span class="ctx">北京科技大学 硕士期间及本科实习</span></div>
 
         <div class="exp">
           <div class="exp-head">
@@ -422,9 +444,9 @@
             <div class="exp-date">2024.07 - 2025.01</div>
           </div>
           <ul class="desc-list">
-            <li><b>调研诊断：</b>参与 5 家钢铁企业现场调研，采集工序能耗数据，对照行业标准筛查高耗能环节。</li>
-            <li><b>建模分析：</b>运用能量平衡与㶲分析，对 2 家重点企业开展工序级能耗评估，定位能效瓶颈。</li>
-            <li><b>优化方案：</b>设计余热回收等改造方案并评估可行性，形成 6 份能效评估报告及专题汇报材料，为改造方案决策提供依据。</li>
+            <li><b>调研诊断：</b>参与 5 家钢铁企业现场调研，采集工序能耗数据，对照行业标准<span class="wrap-together">筛查高耗能环节。</span></li>
+            <li><b>建模分析：</b>运用能量平衡与㶲分析，对 2 家重点企业开展工序级能耗评估，<span class="wrap-together">定位能效瓶颈。</span></li>
+            <li><b>优化方案：</b>设计余热回收等改造方案并评估可行性，形成 6 份能效评估报告及专题汇报材料，<span class="wrap-together">为改造方案决策提供依据。</span></li>
           </ul>
         </div>
 
@@ -434,8 +456,8 @@
             <div class="exp-date">2023.09 - 2024.01</div>
           </div>
           <ul class="desc-list">
-            <li><b>构建核算模型：</b>界定钢铁全流程核算边界，拆解焦化、烧结、炼铁、炼钢、轧钢 5 个工序的排放源与排放因子，构建可复用的工序级碳核算模板。</li>
-            <li><b>案例落地：</b>将核算模板应用于 1 家钢厂，识别高排放节点，评估减排潜力并提出降碳路径与优化建议。</li>
+            <li><b>构建核算模型：</b>界定钢铁全流程核算边界，拆解焦化、烧结、炼铁、炼钢、轧钢 5 个工序的排放源与排放因子，构建可复用的<span class="wrap-together">工序级碳核算模板。</span></li>
+            <li><b>案例落地：</b>将核算模板应用于 1 家钢厂，识别高排放节点，评估减排潜力并提出<span class="wrap-together">降碳路径与优化建议。</span></li>
           </ul>
         </div>
 
@@ -445,8 +467,8 @@
             <div class="exp-date">2021.11 - 2022.02</div>
           </div>
           <ul class="desc-list">
-            <li>归集各省碳排放数据、黄河流域交通低碳政策与全球甲烷减排措施，归纳政策趋势。</li>
-            <li>比较欧美碳税与碳市场在甲烷管控中的实践，提出中国碳市场适配建议并撰写专题报告。</li>
+            <li>归集各省碳排放数据、黄河流域交通低碳政策与全球甲烷减排措施，<span class="wrap-together">归纳政策趋势。</span></li>
+            <li>比较欧美碳税与碳市场在甲烷管控中的实践，提出中国碳市场适配建议并<span class="wrap-together">撰写专题报告。</span></li>
           </ul>
         </div>
       </div>
