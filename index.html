@@ -9,6 +9,7 @@
   --ink: #23302a;
   --muted: #53605a;
   --accent: #255744;
+  --pale: #edf4f0;
   --line: #cbd7ce;
   --rule: #e3e9e4;
   --gutter: clamp(20px, 4.5vw, 44px);
@@ -37,7 +38,9 @@ body {
   grid-template-columns: minmax(0, 1fr) auto;
   gap: 36px;
   align-items: center;
-  padding: 33px 0 24px;
+  margin-inline: calc(-1 * var(--gutter));
+  padding: 24px var(--gutter) 20px;
+  background: var(--pale);
   border-bottom: 2px solid var(--accent);
 }
 .name-row { display: flex; align-items: baseline; flex-wrap: wrap; gap: 3px 18px; }
@@ -51,37 +54,37 @@ body {
 .specialties { margin-top: 7px; color: var(--accent); font-size: 12.5px; font-weight: 600; text-wrap: pretty; }
 .summary { margin: 10px 0 0; color: var(--muted); font-size: 13px; text-wrap: pretty; }
 
-.header-aside { display: flex; align-items: flex-start; align-self: start; gap: 16px; }
-.key-metrics { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 8px; margin: 5px 0 0; }
+.header-aside { display: flex; flex-direction: column; align-items: center; gap: 9px; }
+.key-metrics { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 7px; margin: 0; }
 .key-metric {
   display: grid;
   justify-items: center;
   align-content: start;
   position: relative;
-  padding-inline: 12px;
+  padding-inline: 10px;
   line-height: 1.2;
   white-space: nowrap;
 }
-.key-metric dt { grid-row: 2; margin-top: 3px; color: var(--muted); font-size: 10.5px; }
+.key-metric dt { grid-row: 2; margin-top: 2px; color: var(--muted); font-size: 10px; }
 .key-metric dd {
   grid-row: 1;
   margin: 0;
   color: var(--accent);
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
-.key-metric strong { font-size: 20px; line-height: 1; }
+.key-metric strong { font-size: 18px; line-height: 1; }
 .key-laurel {
   position: absolute;
   inset-block-start: 3px;
   inset-inline-start: 0;
-  width: 11px;
-  height: 27px;
+  width: 9px;
+  height: 23px;
   color: #9ab1a3;
 }
 .key-laurel.mirrored { inset-inline: auto 0; transform: scaleX(-1); }
-.avatar { width: 96px; height: 122px; flex-shrink: 0; border: 1px solid var(--line); }
+.avatar { width: 112px; height: 142px; flex-shrink: 0; border: 1px solid var(--line); }
 .avatar img { display: block; width: 100%; height: 100%; object-fit: cover; }
 
 .columns {
@@ -109,6 +112,7 @@ body {
 .study-date { white-space: nowrap; font-variant-numeric: tabular-nums; }
 .honor-item + .honor-item { margin-top: 11px; }
 .honor-item .desc-list { margin: 3px 0 5px; }
+.award-list li { white-space: nowrap; }
 .h-title { color: var(--ink); font-size: var(--copy-size); font-weight: 650; }
 .h-body { color: var(--muted); font-size: var(--copy-size); text-wrap: pretty; }
 .tags { display: flex; flex-wrap: wrap; column-gap: 12px; row-gap: 4px; }
@@ -120,7 +124,8 @@ body {
   align-items: baseline;
   flex-wrap: wrap;
   gap: 3px 16px;
-  padding-bottom: 7px;
+  padding: 5px 9px 6px;
+  background: var(--pale);
   border-bottom: 1px solid var(--line);
 }
 .sub-head h2 {
@@ -172,18 +177,18 @@ body {
   .columns { grid-template-columns: minmax(0, 190px) minmax(0, 1fr); gap: 20px; }
   .sidebar { padding-right: 15px; }
   .header { gap: 22px; }
-  .header-aside { gap: 13px; }
+  .award-list li { padding-left: 9px; font-size: 11.5px; }
 }
 @media screen and (max-width: 800px) {
   body { padding: 0; background: #fff; }
   .page { border: 0; }
-  .header { grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 24px 0 15px; }
+  .header { grid-template-columns: minmax(0, 1fr); gap: 16px; padding-block: 24px 15px; }
   .name { font-size: 38px; }
-  .header-aside { justify-content: flex-end; gap: 14px; }
   .key-metrics { gap: 6px; }
-  .avatar { width: 68px; height: 86px; }
+  .avatar { width: 90px; height: 114px; }
   .columns { grid-template-columns: minmax(0, 1fr); gap: 22px; margin-top: 18px; }
   .sidebar { padding: 0; border: 0; }
+  .award-list li { padding-left: 11px; font-size: var(--copy-size); }
   .sidebar .sec + .sec { margin-top: 14px; }
   .info-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 12px; }
   .exp-head { grid-template-columns: minmax(0, 1fr); }
@@ -191,14 +196,13 @@ body {
 
 }
 @media screen and (max-width: 480px) {
-  .header-aside { gap: 8px; }
   .key-metrics { gap: 4px; }
   .key-metric { padding-inline: 7px; }
   .key-metric dt { font-size: 9px; }
   .key-metric dd { font-size: 10px; }
-  .key-metric strong { font-size: 17px; }
-  .key-laurel { width: 7px; height: 22px; }
-  .avatar { width: 60px; height: 76px; }
+  .key-metric strong { font-size: 16px; }
+  .key-laurel { width: 7px; height: 20px; }
+  .avatar { width: 82px; height: 104px; }
 }
 @page { size: A4; margin: 0; }
 @media print {
@@ -238,7 +242,7 @@ body {
     <div class="header-aside">
       <dl class="key-metrics" aria-label="项目成果">
         <div class="key-metric">
-          <dt>子系统上线</dt>
+          <dt>能碳系统</dt>
           <dd><strong>2</strong>个</dd>
           <svg class="key-laurel" aria-hidden="true"><use href="#resume-laurel"/></svg>
           <svg class="key-laurel mirrored" aria-hidden="true"><use href="#resume-laurel"/></svg>
@@ -289,11 +293,14 @@ body {
         </div>
         <div class="honor-item">
           <div class="h-title"><span class="dot"></span>荣誉奖项</div>
-          <ul class="desc-list">
-            <li>2026 年工业绿色低碳<span class="wrap-together">“川渝行”优胜奖</span></li>
-            <li>中通服第五届<span class="wrap-together">青年创新创意大赛优胜奖</span></li>
+          <ul class="desc-list award-list">
+            <li>重庆经信委工业绿色低碳优胜奖</li>
+            <li>某集团青年创新创意大赛优胜奖</li>
+            <li>校级优秀毕业生</li>
+            <li>学业奖学金 3 次</li>
+            <li>院级学生会优秀部长</li>
+            <li>校级优秀共青团员</li>
           </ul>
-          <div class="h-body">校级优秀毕业生 · 学业奖学金 3 次 · 院级学生会优秀部长 · 校级优秀共青团员</div>
         </div>
       </div>
 
