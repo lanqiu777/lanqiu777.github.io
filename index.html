@@ -178,6 +178,7 @@ body {
   .sidebar { padding-right: 15px; }
   .header { gap: 22px; }
   .award-list li { padding-left: 9px; font-size: 11.5px; }
+  .award-list li:first-child { font-size: 11px; }
 }
 @media screen and (max-width: 800px) {
   body { padding: 0; background: #fff; }
@@ -188,7 +189,7 @@ body {
   .avatar { width: 90px; height: 114px; }
   .columns { grid-template-columns: minmax(0, 1fr); gap: 22px; margin-top: 18px; }
   .sidebar { padding: 0; border: 0; }
-  .award-list li { padding-left: 11px; font-size: var(--copy-size); }
+  .award-list li, .award-list li:first-child { padding-left: 11px; font-size: var(--copy-size); }
   .sidebar .sec + .sec { margin-top: 14px; }
   .info-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 12px; }
   .exp-head { grid-template-columns: minmax(0, 1fr); }
@@ -294,7 +295,7 @@ body {
         <div class="honor-item">
           <div class="h-title"><span class="dot"></span>荣誉奖项</div>
           <ul class="desc-list award-list">
-            <li>重庆经信委工业绿色低碳优胜奖</li>
+            <li>川渝节能低碳人才技能大赛优胜奖</li>
             <li>某集团青年创新创意大赛优胜奖</li>
             <li>校级优秀毕业生</li>
             <li>学业奖学金 3 次</li>
@@ -321,17 +322,6 @@ body {
           <div class="sub-head"><h2 id="work-title">工作项目</h2><span class="ctx">某通信设计院（国企）·能源行业中心（2025.07–至今）</span></div>
           <div class="exp">
             <div class="exp-head">
-              <div class="exp-title">某单位园区能源审计<span class="tag">项目成员</span></div>
-              <div class="exp-date">2026.10–2026.12</div>
-            </div>
-            <ul class="desc-list">
-              <li><b>用能诊断：</b>结合现场踏勘和用能资料，梳理园区 15 栋建筑的能耗，明确空调、电梯和机房等重点<span class="wrap-together">用能环节。</span></li>
-              <li><b>节能建议：</b>识别重点系统的节能机会，提出运行优化与节能管理建议，为园区后续改进<span class="wrap-together">提供依据。</span></li>
-            </ul>
-          </div>
-
-          <div class="exp">
-            <div class="exp-head">
               <div class="exp-title">能碳管理平台开发（机房节能管理/光伏运维子系统）<span class="tag">产品经理·已上线</span></div>
               <div class="exp-date">2025.08–2026.03</div>
             </div>
@@ -340,6 +330,17 @@ body {
               <li><b>数据口径：</b>独立定义核心参数的数据来源、计算逻辑与数据库口径，为研发实现<span class="wrap-together">提供依据。</span></li>
               <li><b>原型与上线：</b>设计 Axure 交互原型，明确操作流程，与研发对齐功能需求和数据口径，支撑 2 个子<span class="wrap-together">系统上线。</span></li>
               <li><b>AI 缺陷识别：</b>基于 3,504 张光伏板图像训练 YOLO11 <span class="wrap-together">缺陷识别模型。</span></li>
+            </ul>
+          </div>
+
+          <div class="exp">
+            <div class="exp-head">
+              <div class="exp-title">某单位园区能源审计<span class="tag">项目成员</span></div>
+              <div class="exp-date">2026.10–2026.12</div>
+            </div>
+            <ul class="desc-list">
+              <li><b>用能诊断：</b>结合现场踏勘和用能资料，梳理园区 15 栋建筑的能耗，明确空调、电梯和机房等重点<span class="wrap-together">用能环节。</span></li>
+              <li><b>节能建议：</b>识别重点系统的节能机会，提出运行优化与节能管理建议，为园区后续改进<span class="wrap-together">提供依据。</span></li>
             </ul>
           </div>
 
