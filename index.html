@@ -112,12 +112,18 @@ body {
 .study-date { white-space: nowrap; font-variant-numeric: tabular-nums; }
 .honor-item + .honor-item { margin-top: 11px; }
 .honor-item .desc-list { margin: 3px 0 5px; }
-.award-list li { white-space: nowrap; }
-.award-list .long-award { font-size: 11.4px; }
+.sidebar .award-list { margin-inline-end: -12px; }
 .h-title { color: var(--ink); font-size: var(--copy-size); font-weight: 650; }
 .h-body { color: var(--muted); font-size: var(--copy-size); text-wrap: pretty; }
-.tags { display: flex; flex-wrap: wrap; column-gap: 12px; row-gap: 4px; }
-.tags span { color: var(--muted); font-size: var(--copy-size); }
+.tags { display: flex; flex-wrap: wrap; gap: 5px; }
+.tags span {
+  padding: 2px 6px;
+  border-radius: 2px;
+  background: #e8f2eb;
+  color: var(--accent);
+  font-size: 13px;
+  line-height: 1.4;
+}
 
 .sub-head {
   display: flex;
@@ -159,6 +165,7 @@ body {
   font-size: var(--copy-size);
 }
 .sidebar .desc-list li { text-wrap: pretty; }
+.sidebar .award-list li { font-size: 12px; white-space: nowrap; }
 .desc-list li::before {
   content: "";
   position: absolute;
@@ -178,9 +185,7 @@ body {
   .columns { grid-template-columns: minmax(0, 190px) minmax(0, 1fr); gap: 20px; }
   .sidebar { padding-right: 15px; }
   .header { gap: 22px; }
-  .award-list li { padding-left: 9px; font-size: 11.5px; }
-  .award-list li:first-child { font-size: 11px; }
-  .award-list .long-award { font-size: 10px; letter-spacing: -.3px; }
+  .sidebar .award-list li { padding-left: 9px; font-size: 10.25px; }
 }
 @media screen and (max-width: 800px) {
   body { padding: 0; background: #fff; }
@@ -191,11 +196,8 @@ body {
   .avatar { width: 90px; height: 114px; }
   .columns { grid-template-columns: minmax(0, 1fr); gap: 22px; margin-top: 18px; }
   .sidebar { padding: 0; border: 0; }
-  .award-list li, .award-list li:first-child, .award-list .long-award {
-    padding-left: 11px;
-    font-size: var(--copy-size);
-    letter-spacing: normal;
-  }
+  .sidebar .award-list { margin-inline-end: 0; }
+  .sidebar .award-list li { padding-left: 11px; font-size: 12px; }
   .sidebar .sec + .sec { margin-top: 14px; }
   .info-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 12px; }
   .exp-head { grid-template-columns: minmax(0, 1fr); }
@@ -213,8 +215,14 @@ body {
 }
 @page { size: A4; margin: 0; }
 @media print {
-  body { padding: 0; background: #fff; }
-  .page { width: 1040px; max-width: none; border: 0; zoom: .75; }
+  :root { --copy-size: 14px; }
+  body { padding: 0; background: #fff; line-height: 1.62; print-color-adjust: exact; }
+  .page { width: 1040px; max-width: none; padding-bottom: 14px; border: 0; zoom: .75; }
+  .header { padding-block: 22px 18px; }
+  .summary { font-size: 14px; }
+  .specialties { font-size: 13px; }
+  .exp-title { font-size: 15.25px; }
+  .exp-date, .sub-head .ctx { font-size: 12px; }
   .exp { break-inside: avoid; }
   .sub-head { break-after: avoid; }
 }
@@ -302,7 +310,7 @@ body {
           <div class="h-title"><span class="dot"></span>荣誉奖项</div>
           <ul class="desc-list award-list">
             <li>川渝节能低碳人才技能大赛优胜奖</li>
-            <li class="long-award">某集团青年创新创意大赛智系列优胜奖</li>
+            <li>某集团青年创新创意大赛智系列优胜奖</li>
             <li>校级优秀毕业生</li>
             <li>学业奖学金 3 次</li>
             <li>院级学生会优秀部长</li>
